@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medical Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2>Patients</h2>
+
+<div id="patient-list"></div>
+
+<button onclick="createPatient()">+ New Patient</button>
+
+</div>
+
+
+<!-- MAIN CHAT AREA -->
+<div class="chat-area">
+
+<div class="chat-header">
+🩺 AI Medical Assistant
+</div>
+
+<div class="patient-card">
+<div class="patient-avatar">👤</div>
+
+<div class="patient-details">
+<div class="patient-name" id="patient-name">No patient selected</div>
+<div class="patient-meta" id="patient-meta"></div>
+</div>
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-box"></div>
+
+<!-- INPUT -->
+<div class="input-area">
+<input id="messageInput" placeholder="Describe symptoms...">
+<button id="sendBtn">Send</button>
+</div>
+
+</div>
+
+
+<!-- AI ANALYSIS PANEL -->
+<div class="analysis-panel">
+
+<h3>AI Analysis</h3>
+
+<div class="analysis-section">
+<strong>Detected Symptoms</strong>
+<ul id="symptom-list"></ul>
+</div>
+
+<div class="analysis-section">
+<strong>Risk Level</strong>
+<div id="risk">Low</div>
+</div>
+
+<div class="analysis-section">
+<strong>Suggested Action</strong>
+<div id="action">Home Care</div>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="patients.js"></script>
+
+
+</body>
+</html>

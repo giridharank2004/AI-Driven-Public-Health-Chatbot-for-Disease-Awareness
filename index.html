@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Intake</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center-page">
+
+<div class="form-card">
+
+<h2>Patient Information</h2>
+
+<input id="name" placeholder="Patient Name">
+<input id="age" placeholder="Age">
+<input id="height" placeholder="Height (cm)">
+<input id="weight" placeholder="Weight (kg)">
+
+<button onclick="savePatient()">Start Consultation</button>
+
+</div>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+async function savePatient() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const height = document.getElementById("height").value;
+    const weight = document.getElementById("weight").value;
+
+    if (!name) {
+        alert("Enter name");
+        return;
+    }
+
+    const res = await fetch(`${API}/patients`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            age,
+            height,
+            weight
+        })
+    });
+
+    const data = await res.json();
+
+    // Save patient ID
+    localStorage.setItem("patientId", data.id);
+
+    // Go to chat
+    window.location.href = "chat.html";
+}
+</script>
+
+</body>
+</html>
